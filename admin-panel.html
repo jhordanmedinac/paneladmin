@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - CGPVP</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icons/Insignia.png">
+    <link rel="shortcut icon" type="image/png" href="icons/Insignia.png">
+    <link rel="apple-touch-icon" href="icons/Insignia.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Pantalla de Carga -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-container">
+            <div class="loading-circles">
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+                <div class="circle circle-3"></div>
+            </div>
+            <div class="loading-logo">
+                <img src="icons/Insignia.png" alt="Logo CGPVP">
+            </div>
+        </div>
+        <div class="loading-text">Cargando Panel Administrativo...</div>
+    </div>
+
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="icons/Insignia.png" alt="Logo CGPVP">
+            </div>
+            <h3>Panel Admin</h3>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#usuarios" class="nav-item" data-section="usuarios">
+                <i class="fas fa-users"></i>
+                <span>Gestión de Usuarios</span>
+            </a>
+
+
+
+            <a href="#eventos" class="nav-item" data-section="eventos">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Eventos y Talleres</span>
+            </a>
+            <a href="#noticias" class="nav-item" data-section="noticias">
+                <i class="fas fa-newspaper"></i>
+                <span>Noticias</span>
+            </a>
+            <a href="#reportes" class="nav-item" data-section="reportes">
+                <i class="fas fa-file-alt"></i>
+                <span>Reportes</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="profile-avatar" onclick="openProfileModal()" style="cursor: pointer;">
+                    <img src="perfil/admin.jpeg" alt="Admin" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+                <div class="profile-info">
+                    <h4>Admin CGPVP</h4>
+                    <p>Administrador</p>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="openLogoutModal()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </button>
+        </div>
+    </aside>
+
+    
+    <main class="admin-main">
+        
+        <header class="admin-topbar">
+            <div class="topbar-left">
+                <button class="btn-menu-mobile" id="menuMobile">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar...">
+                </div>
+                <button class="btn-notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="admin-avatar" onclick="openProfileModal()" style="cursor: pointer;">
+                    <img src="perfil/admin.jpeg" alt="Admin" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+            </div>
+        </header>
+
+        
+        <section class="content-section active" id="dashboard">
+            <div class="section-header">
+                <h2>Dashboard General</h2>
+                <div class="header-actions">
+                    <select class="select-period">
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes" selected>Este Mes</option>
+                        <option value="año">Este Año</option>
+                    </select>
+                    <button class="btn-refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="container-fluid px-0">
+                <div class="row g-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">1,247</div>
+                                <h3>Total Inscritos</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">156</div>
+                                <h3>Aspirantes</h3>
+                                <p class="kpi-subtitle">En espera de entrevista</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">423</div>
+                                <h3>Alumnos</h3>
+                                <p class="kpi-subtitle">BIRED: 234 | EMGRA: 189</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <div class="kpi-value">289</div>
+                                <h3>Rescatistas</h3>
+                                <p class="kpi-subtitle">Activos en servicio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos -->
+                <div class="row g-4 mt-3">
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Distribución por Rol</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="rolesChart" height="100"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Estado General</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="statusChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-3">
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Distribución por Profesión</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="professionChart" height="400"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Rango de Edades</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="ageChart" height="400"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-3">
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Progresión mensual de postulantes en suspensión</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="monthlyChart" height="120"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Distribución por Departamento</h3>
+                            </div>
+                            <div class="chart-body">
+                                <canvas id="departmentChart" height="120"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Gestión de Usuarios -->
+        <section class="content-section" id="usuarios">
+            <div class="section-header">
+                <h2>Gestión de Usuarios</h2>
+                <div class="header-actions">
+                    <button class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        Agregar Usuario
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fas fa-file-export"></i>
+                        Exportar
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <div class="filter-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar por nombre, DNI o correo...">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option value="">Todos los Roles</option>
+                        <option value="aspirante">Aspirante</option>
+                        <option value="alumno-bired">Alumno - BIRED</option>
+                        <option value="alumno-emgra">Alumno - EMGRA</option>
+                        <option value="rescatista">Rescatista</option>
+                    </select>
+
+                    <select class="filter-select">
+                        <option value="">Todos los Estados</option>
+                        <option value="activo">Activo</option>
+                        <option value="suspendido">Suspendido</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="data-table-container">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox">
+                            </th>
+                            <th>Nombre</th>
+                            <th>DNI</th>
+                            <th>Rol</th>
+                            <th>Nivel</th>
+                            <th>Estado</th>
+                            <th>Fecha Ingreso</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Seleccionar"><input type="checkbox"></td>
+                            <td data-label="Usuario">
+                                <div class="user-cell">
+                                    <div class="user-avatar">JP</div>
+                                    <div>
+                                        <div class="user-name">Juan Pérez</div>
+                                        <div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bbd1cedad595cbdec9dec1fbd8dccbcdcb95d6d2d795cbde">[email&#160;protected]</a></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="DNI">72345678</td>
+                            <td data-label="Rol"><span class="role-badge role-aspirante">Aspirante</span></td>
+                            <td data-label="Nivel">-</td>
+                            <td data-label="Estado"><span class="status-badge status-activo">Activo</span></td>
+                            <td data-label="Fecha Ingreso">15/01/2025</td>
+                            <td data-label="Acciones" class="text-center">
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-view" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon btn-edit" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="Seleccionar"><input type="checkbox"></td>
+                            <td data-label="Usuario">
+                                <div class="user-cell">
+                                    <div class="user-avatar">MG</div>
+                                    <div>
+                                        <div class="user-name">María García</div>
+                                        <div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ef828e9d868ec1888e9d8c868eaf8c889f999fc1828683c19f8a">[email&#160;protected]</a></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="DNI">71234567</td>
+                            <td data-label="Rol"><span class="role-badge role-alumno">Alumno</span></td>
+                            <td data-label="Nivel"><span class="nivel-badge nivel-bired">BIRED</span></td>
+                            <td data-label="Estado"><span class="status-badge status-activo">Activo</span></td>
+                            <td data-label="Fecha Ingreso">10/03/2022</td>
+                            <td data-label="Acciones" class="text-center">
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-view" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon btn-edit" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="Seleccionar"><input type="checkbox"></td>
+                            <td data-label="Usuario">
+                                <div class="user-cell">
+                                    <div class="user-avatar">CR</div>
+                                    <div>
+                                        <div class="user-name">Carlos Rodríguez</div>
+                                        <div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c4a7a5b6a8abb7eab6aba0b6ada3b1a1be84a7a3b4b2b4eaa9ada8eab4a1">[email&#160;protected]</a></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="DNI">70987654</td>
+                            <td data-label="Rol"><span class="role-badge role-alumno">Alumno</span></td>
+                            <td data-label="Nivel"><span class="nivel-badge nivel-emgra">EMGRA</span></td>
+                            <td data-label="Estado"><span class="status-badge status-activo">Activo</span></td>
+                            <td data-label="Fecha Ingreso">05/08/2021</td>
+                            <td data-label="Acciones" class="text-center">
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-view" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon btn-edit" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="Seleccionar"><input type="checkbox"></td>
+                            <td data-label="Usuario">
+                                <div class="user-cell">
+                                    <div class="user-avatar">AL</div>
+                                    <div>
+                                        <div class="user-name">Ana López</div>
+                                        <div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="10717e713e7c7f60756a5073776066603e7d797c3e6075">[email&#160;protected]</a></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="DNI">73456789</td>
+                            <td data-label="Rol"><span class="role-badge role-rescatista">Rescatista</span></td>
+                            <td data-label="Nivel">-</td>
+                            <td data-label="Estado"><span class="status-badge status-activo">Activo</span></td>
+                            <td data-label="Fecha Ingreso">20/02/2019</td>
+                            <td data-label="Acciones" class="text-center">
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-view" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon btn-edit" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="Seleccionar"><input type="checkbox"></td>
+                            <td data-label="Usuario">
+                                <div class="user-cell">
+                                    <div class="user-avatar">RS</div>
+                                    <div>
+                                        <div class="user-name">Roberto Sánchez</div>
+                                        <div class="user-email"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2d5f424f485f5942035e4c434e4548576d4e4a5d5b5d03404441035d48">[email&#160;protected]</a></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="DNI">72567890</td>
+                            <td data-label="Rol"><span class="role-badge role-aspirante">Aspirante</span></td>
+                            <td data-label="Nivel">-</td>
+                            <td data-label="Estado"><span class="status-badge status-suspendido">Suspendido</span></td>
+                            <td data-label="Fecha Ingreso">08/12/2024</td>
+                            <td data-label="Acciones" class="text-center">
+                                <div class="action-buttons">
+                                    <button class="btn-icon btn-view" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-icon btn-edit" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-icon btn-delete" title="Eliminar">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+
+            <div class="table-pagination">
+                <div class="pagination-info">
+                    Mostrando 1 a 5 de 1,247 resultados
+                </div>
+                <div class="pagination-controls">
+                    <button class="btn-pagination" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="btn-pagination active">1</button>
+                    <button class="btn-pagination">2</button>
+                    <button class="btn-pagination">3</button>
+                    <button class="btn-pagination">...</button>
+                    <button class="btn-pagination">50</button>
+                    <button class="btn-pagination">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Aspirantes -->
+
+
+        <!-- SECCIÓN: Eventos y Talleres -->
+        <section class="content-section" id="eventos">
+            <div class="section-header">
+                <h2>Eventos y Talleres</h2>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="showAddEventModal()">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Evento
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fas fa-calendar"></i>
+                        Ver Calendario
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <div class="filter-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar evento...">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option value="">Todos los Tipos</option>
+                        <option value="capacitacion">Capacitación</option>
+                        <option value="taller">Taller</option>
+                        <option value="simulacro">Simulacro</option>
+                        <option value="conferencia">Conferencia</option>
+                    </select>
+
+                    <select class="filter-select">
+                        <option value="">Todos los Estados</option>
+                        <option value="programado">Programado</option>
+                        <option value="en-curso">En Curso</option>
+                        <option value="finalizado">Finalizado</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-header">
+                        <span class="event-type">Capacitación</span>
+                        <span class="event-status status-programado">Programado</span>
+                    </div>
+                    <h3>Primeros Auxilios Avanzados</h3>
+                    <div class="event-details">
+                        <div class="event-detail">
+                            <i class="fas fa-calendar"></i>
+                            <span>15 de Febrero, 2025</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>09:00 - 17:00</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sede Lima Centro</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-user"></i>
+                            <span>Instructor: Dr. González</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-users"></i>
+                            <span>25/30 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-actions">
+                        <button class="btn-small btn-primary">
+                            <i class="fas fa-eye"></i>
+                            Ver Detalles
+                        </button>
+                        <button class="btn-small btn-secondary">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <span class="event-type">Simulacro</span>
+                        <span class="event-status status-en-curso">En Curso</span>
+                    </div>
+                    <h3>Simulacro de Rescate en Montaña</h3>
+                    <div class="event-details">
+                        <div class="event-detail">
+                            <i class="fas fa-calendar"></i>
+                            <span>05 de Febrero, 2025</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>08:00 - 16:00</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Zona Montañosa - Huarochirí</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-user"></i>
+                            <span>Coordinador: Cmte. Ramírez</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-users"></i>
+                            <span>18/20 participantes</span>
+                        </div>
+                    </div>
+                    <div class="event-actions">
+                        <button class="btn-small btn-primary">
+                            <i class="fas fa-eye"></i>
+                            Ver Detalles
+                        </button>
+                        <button class="btn-small btn-secondary">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-header">
+                        <span class="event-type">Taller</span>
+                        <span class="event-status status-programado">Programado</span>
+                    </div>
+                    <h3>Manejo de Equipos de Comunicación</h3>
+                    <div class="event-details">
+                        <div class="event-detail">
+                            <i class="fas fa-calendar"></i>
+                            <span>20 de Febrero, 2025</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>14:00 - 18:00</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Sede Callao</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-user"></i>
+                            <span>Instructor: Tte. Vega</span>
+                        </div>
+                        <div class="event-detail">
+                            <i class="fas fa-users"></i>
+                            <span>12/15 inscritos</span>
+                        </div>
+                    </div>
+                    <div class="event-actions">
+                        <button class="btn-small btn-primary">
+                            <i class="fas fa-eye"></i>
+                            Ver Detalles
+                        </button>
+                        <button class="btn-small btn-secondary">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-pagination">
+                <div class="pagination-info">
+                    Mostrando 3 de 45 eventos
+                </div>
+                <div class="pagination-controls">
+                    <button class="btn-pagination" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="btn-pagination active">1</button>
+                    <button class="btn-pagination">2</button>
+                    <button class="btn-pagination">3</button>
+                    <button class="btn-pagination">...</button>
+                    <button class="btn-pagination">5</button>
+                    <button class="btn-pagination">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Noticias -->
+        <section class="content-section" id="noticias">
+            <div class="section-header">
+                <h2>Gestión de Noticias</h2>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="showAddNewsModal()">
+                        <i class="fas fa-plus"></i>
+                        Nueva Noticia
+                    </button>
+                </div>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <div class="filter-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar noticia...">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <select class="filter-select">
+                        <option value="">Todas las Fechas</option>
+                        <option value="hoy">Hoy</option>
+                        <option value="semana">Esta Semana</option>
+                        <option value="mes">Este Mes</option>
+                        <option value="anterior">Anteriores</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="news-grid">
+                <!-- Noticia 1 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250/00093C/FDB750?text=Noticia+1" alt="Noticia">
+                        <div class="news-date-badge">
+                            <i class="fas fa-calendar"></i>
+                            15 Ene 2025
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Gran Simulacro Nacional de Rescate 2025</h3>
+                        <p class="news-description">
+                            El Cuerpo General de Policías Voluntarias del Perú participó activamente en el Gran Simulacro Nacional, 
+                            demostrando su capacidad de respuesta ante emergencias y coordinación con otras instituciones.
+                        </p>
+                        <div class="news-actions">
+                            <button class="btn-small btn-primary" onclick="viewNews(1)">
+                                <i class="fas fa-eye"></i>
+                                Ver Completa
+                            </button>
+                            <button class="btn-small btn-secondary" onclick="editNews(1)">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteNews(1)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noticia 2 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250/00093C/FDB750?text=Noticia+2" alt="Noticia">
+                        <div class="news-date-badge">
+                            <i class="fas fa-calendar"></i>
+                            10 Ene 2025
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Capacitación en Primeros Auxilios Avanzados</h3>
+                        <p class="news-description">
+                            Más de 150 voluntarios participaron en el curso intensivo de primeros auxilios avanzados, 
+                            mejorando sus habilidades para atender emergencias médicas en el campo.
+                        </p>
+                        <div class="news-actions">
+                            <button class="btn-small btn-primary" onclick="viewNews(2)">
+                                <i class="fas fa-eye"></i>
+                                Ver Completa
+                            </button>
+                            <button class="btn-small btn-secondary" onclick="editNews(2)">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteNews(2)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Noticia 3 -->
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://via.placeholder.com/400x250/00093C/FDB750?text=Noticia+3" alt="Noticia">
+                        <div class="news-date-badge">
+                            <i class="fas fa-calendar"></i>
+                            05 Ene 2025
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <h3>Nueva Sede en Arequipa Inaugurada</h3>
+                        <p class="news-description">
+                            El CGPVP inauguró su nueva sede en Arequipa, expandiendo su presencia a nivel nacional 
+                            y fortaleciendo la capacidad de respuesta en la región sur del país.
+                        </p>
+                        <div class="news-actions">
+                            <button class="btn-small btn-primary" onclick="viewNews(3)">
+                                <i class="fas fa-eye"></i>
+                                Ver Completa
+                            </button>
+                            <button class="btn-small btn-secondary" onclick="editNews(3)">
+                                <i class="fas fa-edit"></i>
+                                Editar
+                            </button>
+                            <button class="btn-icon btn-delete" onclick="deleteNews(3)">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-pagination">
+                <div class="pagination-info">
+                    Mostrando 3 de 24 noticias
+                </div>
+                <div class="pagination-controls">
+                    <button class="btn-pagination" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="btn-pagination active">1</button>
+                    <button class="btn-pagination">2</button>
+                    <button class="btn-pagination">3</button>
+                    <button class="btn-pagination">...</button>
+                    <button class="btn-pagination">8</button>
+                    <button class="btn-pagination">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: Reportes -->
+        <section class="content-section" id="reportes">
+            <div class="section-header">
+                <h2>Reportes y Estadísticas</h2>
+                <div class="header-actions">
+                    <button class="btn-primary">
+                        <i class="fas fa-download"></i>
+                        Generar Reporte
+                    </button>
+                </div>
+            </div>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Reporte de Inscripciones</h3>
+                    <p>Análisis detallado de aspirantes por mes y sede</p>
+                    <button class="btn-secondary btn-full">
+                        <i class="fas fa-file-pdf"></i>
+                        Generar PDF
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Progresión de Alumnos</h3>
+                    <p>Seguimiento de BIRED a EMGRA y promociones</p>
+                    <button class="btn-secondary btn-full">
+                        <i class="fas fa-file-pdf"></i>
+                        Generar PDF
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Capacitaciones Completadas</h3>
+                    <p>Estadísticas de cursos y certificaciones</p>
+                    <button class="btn-secondary btn-full">
+                        <i class="fas fa-file-excel"></i>
+                        Generar Excel
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Rescatistas Activos</h3>
+                    <p>Personal disponible por especialidad</p>
+                    <button class="btn-secondary btn-full">
+                        <i class="fas fa-file-pdf"></i>
+                        Generar PDF
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Asistencia a Eventos</h3>
+                    <p>Participación en talleres y capacitaciones</p>
+                    <button class="btn-secondary btn-full">
+                        <i class="fas fa-file-excel"></i>
+                        Generar Excel
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Distribución por Sedes</h3>
+                    <p>Personal asignado a cada sede</p>
+                    <button class="btn-secondary btn-full">
+                        <i class="fas fa-file-pdf"></i>
+                        Generar PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: Agregar Evento -->
+    <div class="modal-overlay" id="addEventModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Crear Nuevo Evento</h3>
+                <button class="modal-close" onclick="closeModal('addEventModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form">
+                    <div class="form-group">
+                        <label>Tipo de Evento <span class="required">*</span></label>
+                        <select required>
+                            <option value="">Seleccionar...</option>
+                            <option value="capacitacion">Capacitación</option>
+                            <option value="taller">Taller</option>
+                            <option value="simulacro">Simulacro</option>
+                            <option value="conferencia">Conferencia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Título del Evento <span class="required">*</span></label>
+                        <input type="text" placeholder="Ej: Primeros Auxilios Avanzados" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea rows="3" placeholder="Descripción breve del evento..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fecha <span class="required">*</span></label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora Inicio <span class="required">*</span></label>
+                            <input type="time" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hora Fin <span class="required">*</span></label>
+                            <input type="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Instructor <span class="required">*</span></label>
+                            <input type="text" placeholder="Nombre del instructor" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Capacidad Máxima</label>
+                            <input type="number" placeholder="30" min="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ubicación / Enlace</label>
+                        <input type="text" placeholder="Dirección o enlace de la reunión">
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal('addEventModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Crear Evento
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Perfil del Administrador -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-container modal-small">
+            <div class="modal-header">
+                <h3>Perfil del Administrador</h3>
+                <button class="modal-close" onclick="restoreOriginalPhoto(); closeModal('profileModal');">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="profileForm">
+                    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 25px;">
+                        <div style="width: 120px; height: 120px; border-radius: 50%; overflow: hidden; margin-bottom: 15px; border: 4px solid #0066cc;">
+                            <img id="profilePreview" src="perfil/admin.jpeg" alt="Admin" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <label for="photoUpload" class="btn-secondary" style="cursor: pointer; margin-bottom: 5px;">
+                            <i class="fas fa-camera"></i>
+                            Cambiar Foto
+                        </label>
+                        <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="previewPhoto(event)">
+                        <small style="color: #999; font-size: 12px;">JPG, PNG o JPEG (máx. 2MB)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre Completo <span class="required">*</span></label>
+                        <input type="text" value="Luis Eduardo Serna Sánchez" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rango</label>
+                        <input type="text" value="Coronel" readonly style="background: #f5f5f5;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" value="admin@cgpvp.mil.pe" readonly style="background: #f5f5f5;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="+51 999 999 999">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cargo</label>
+                        <input type="text" value="Administrador Principal" readonly style="background: #f5f5f5;">
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="restoreOriginalPhoto(); closeModal('profileModal');">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Cambiar Estado de Usuario -->
+    <div class="modal-overlay" id="changeStatusModal">
+        <div class="modal-container modal-small">
+            <div class="modal-header">
+                <h3>Cambiar Rol/Estado de Usuario</h3>
+                <button class="modal-close" onclick="closeModal('changeStatusModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form">
+                    <div class="user-preview">
+                        <div class="user-avatar">JP</div>
+                        <div>
+                            <h4>Juan Pérez</h4>
+                            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="29435c484707594c5b4c53694a4e595f590744404507594c">[email&#160;protected]</a></p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Rol Actual</label>
+                        <span class="role-badge role-aspirante">Aspirante</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nuevo Rol <span class="required">*</span></label>
+                        <select required id="nuevoRol" onchange="toggleNivelField()">
+                            <option value="">Seleccionar...</option>
+                            <option value="aspirante">Aspirante</option>
+                            <option value="alumno">Alumno</option>
+                            <option value="rescatista">Rescatista</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="nivelField" style="display: none;">
+                        <label>Nivel de Alumno <span class="required">*</span></label>
+                        <select id="nivelAlumno">
+                            <option value="">Seleccionar...</option>
+                            <option value="bired">BIRED</option>
+                            <option value="emgra">EMGRA</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado <span class="required">*</span></label>
+                        <select required>
+                            <option value="">Seleccionar...</option>
+                            <option value="activo">Activo</option>
+                            <option value="suspendido">Suspendido</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Motivo del Cambio</label>
+                        <textarea placeholder="Escribir el motivo..."></textarea>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal('changeStatusModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Agregar/Editar Noticia -->
+    <div class="modal-overlay" id="newsModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="newsModalTitle">Nueva Noticia</h3>
+                <button class="modal-close" onclick="closeModal('newsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="newsForm">
+                    <div class="form-group">
+                        <label>Imagen de la Noticia <span class="required">*</span></label>
+                        <div class="image-upload-area" id="newsImageUpload">
+                            <div class="image-preview" id="newsImagePreview" style="display: none;">
+                                <img id="newsImagePreviewImg" src="" alt="Preview">
+                                <button type="button" class="btn-remove-image" onclick="removeNewsImage()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="upload-placeholder" id="newsUploadPlaceholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Arrastra una imagen o haz clic para seleccionar</p>
+                                <small>JPG, PNG o JPEG (máx. 5MB)</small>
+                            </div>
+                            <input type="file" id="newsImageInput" accept="image/*" onchange="previewNewsImage(event)" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Título de la Noticia <span class="required">*</span></label>
+                        <input type="text" id="newsTitle" placeholder="Ej: Gran Simulacro Nacional 2025" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción <span class="required">*</span></label>
+                        <textarea id="newsDescription" rows="6" placeholder="Escribe una descripción completa de la noticia..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de Publicación <span class="required">*</span></label>
+                        <input type="date" id="newsDate" required>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal('newsModal')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i>
+                            <span id="newsSaveBtn">Publicar Noticia</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Ver Noticia Completa -->
+    <div class="modal-overlay" id="viewNewsModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Noticia Completa</h3>
+                <button class="modal-close" onclick="closeModal('viewNewsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="news-full-view">
+                    <img id="viewNewsImage" src="" alt="Noticia" class="news-full-image">
+                    <div class="news-full-meta">
+                        <span class="news-full-date">
+                            <i class="fas fa-calendar"></i>
+                            <span id="viewNewsDate"></span>
+                        </span>
+                    </div>
+                    <h2 id="viewNewsTitle"></h2>
+                    <div id="viewNewsDescription" class="news-full-description"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Confirmar Cierre de Sesión -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-container modal-small">
+            <div class="modal-header">
+                <h3>Cerrar Sesión</h3>
+                <button class="modal-close" onclick="closeModal('logoutModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="logout-modal-content">
+                    <div class="logout-icon-wrapper">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h4 class="logout-title">¿Estás seguro?</h4>
+                    <p class="logout-message">¿Deseas cerrar sesión y salir del panel administrativo?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('logoutModal')">
+                        Cancelar
+                    </button>
+                    <button type="button" class="btn-primary" onclick="confirmLogout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sí, Cerrar Sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin-script.js"></script>
+    <script>
+    // Script para mostrar/ocultar el campo de nivel según el rol seleccionado
+    function toggleNivelField() {
+        const rolSelect = document.getElementById('nuevoRol');
+        const nivelField = document.getElementById('nivelField');
+        const nivelSelect = document.getElementById('nivelAlumno');
+        
+        if (rolSelect.value === 'alumno') {
+            nivelField.style.display = 'block';
+            nivelSelect.required = true;
+        } else {
+            nivelField.style.display = 'none';
+            nivelSelect.required = false;
+            nivelSelect.value = '';
+        }
+    }
+
+    // Funciones para gestión de noticias
+    function showAddNewsModal() {
+        document.getElementById('newsModalTitle').textContent = 'Nueva Noticia';
+        document.getElementById('newsSaveBtn').textContent = 'Publicar Noticia';
+        document.getElementById('newsForm').reset();
+        removeNewsImage();
+        openModal('newsModal');
+    }
+
+    function editNews(id) {
+        document.getElementById('newsModalTitle').textContent = 'Editar Noticia';
+        document.getElementById('newsSaveBtn').textContent = 'Guardar Cambios';
+        // Aquí cargarías los datos de la noticia
+        openModal('newsModal');
+    }
+
+    function viewNews(id) {
+        // Aquí cargarías los datos completos de la noticia
+        openModal('viewNewsModal');
+    }
+
+    function deleteNews(id) {
+        if (confirm('¿Estás seguro de que deseas eliminar esta noticia?')) {
+            // Aquí implementarías la eliminación
+            console.log('Eliminando noticia:', id);
+        }
+    }
+
+    function previewNewsImage(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('newsImagePreviewImg').src = e.target.result;
+                document.getElementById('newsImagePreview').style.display = 'block';
+                document.getElementById('newsUploadPlaceholder').style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function removeNewsImage() {
+        document.getElementById('newsImageInput').value = '';
+        document.getElementById('newsImagePreview').style.display = 'none';
+        document.getElementById('newsUploadPlaceholder').style.display = 'flex';
+    }
+
+    // Click en el área de upload
+    document.addEventListener('DOMContentLoaded', function() {
+        const uploadArea = document.getElementById('newsImageUpload');
+        if (uploadArea) {
+            uploadArea.addEventListener('click', function() {
+                document.getElementById('newsImageInput').click();
+            });
+        }
+    });
+
+    // Funciones para el modal de cierre de sesión
+    function openLogoutModal() {
+        openModal('logoutModal');
+    }
+
+    function confirmLogout() {
+        // Redirigir al index
+        window.location.href = 'index.html';
+    }
+    </script>
+</body>
+</html>
